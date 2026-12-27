@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Knight RPG Creator v5</title>
+<title>Quest For Your Heart ⚔️❤️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -464,7 +464,11 @@ function compactMusicBar(){$("musicBar").classList.add("compact")}
 function stopPreview(){var box=$("musicPreviewBox");if(box)box.innerHTML=""}
 
 var NPC_NO=["Ouch… my heart! 💔","The monster is laughing at us 😭","Careful, hero… hearts are running low!","Please… just tap YES 💗"];
-function freshState(){return{step:1,sender:"His",receiver:"Hers",gender:"male",cls:"Knight",npc:"Princess",occasion:OCCASIONS[5],count:15,mood:"Playful",questions:[],custom:"",flipPages:[],flipSel:"cover",coverTitle:"Our Story",coverSub:"",endTitle:"",message:"",seed:3,locked:false,heartStyle:"Chunky",heartColor:"Crimson",heartCount:5,musicTitle:"",musicLink:"",musicFileName:"",musicFileData:"",password:"",passHint:"",activated:false,buyerCode:"",codeBurned:false,sellerPreview:false}}
+/* Default example names are real names (Leo & Mia), never pronouns
+   like His/Hers — a name reads correctly in every sentence the game
+   builds: "Leo rescued Mia!", "Did you miss Leo?", "Leo's smile",
+   "A Quest For Mia". Pronouns break in half of those spots. */
+function freshState(){return{step:1,sender:"Leo",receiver:"Mia",gender:"male",cls:"Knight",npc:"Princess",occasion:OCCASIONS[5],count:15,mood:"Playful",questions:[],custom:"",flipPages:[],flipSel:"cover",coverTitle:"Our Story",coverSub:"",endTitle:"",message:"",seed:3,locked:false,heartStyle:"Chunky",heartColor:"Crimson",heartCount:5,musicTitle:"",musicLink:"",musicFileName:"",musicFileData:"",password:"",passHint:"",activated:false,buyerCode:"",codeBurned:false,sellerPreview:false}}
 var state=freshState();
 var play=null,curScene=-1,bgFlip=false,heroX=12,receiverMode=false,gameLinkCache="";
 /* one-time buyer codes 🔐 — one code unlocks the creator for ONE
@@ -478,9 +482,9 @@ var CODE_ALPHA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 var SELLER_PIN_HASH="b2b8ec12";
 function codeChecksum(body){var s=0;for(var i=0;i<body.length;i++)s+=(i+1)*CODE_ALPHA.indexOf(body[i])+7;
  return CODE_ALPHA[s%32]}
-function formatBuyerCode(raw){return "KNIGHT-"+raw.slice(0,4)+"-"+raw.slice(4,8)+"-"+raw.slice(8,12)}
+function formatBuyerCode(raw){return "QUEST-"+raw.slice(0,4)+"-"+raw.slice(4,8)+"-"+raw.slice(8,12)}
 function normalizeBuyerCode(v){var s=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
- if(s.indexOf("KNIGHT")===0)s=s.slice(6);return s}
+ if(s.indexOf("QUEST")===0)s=s.slice(5);else if(s.indexOf("KNIGHT")===0)s=s.slice(6);return s}
 function validBuyerCode(raw){if(raw.length!==12)return false;
  for(var i=0;i<12;i++)if(CODE_ALPHA.indexOf(raw[i])<0)return false;
  return codeChecksum(raw.slice(0,11))===raw[11]}
@@ -489,7 +493,7 @@ function mintBuyerCode(){var body="",buf=new Uint8Array(11);
  else for(var j=0;j<11;j++)buf[j]=Math.floor(Math.random()*256);
  for(var i=0;i<11;i++)body+=CODE_ALPHA[buf[i]%32];
  return formatBuyerCode(body+codeChecksum(body))}
-function maskedBuyerCode(){return state.buyerCode?"KNIGHT-••••-••••-"+state.buyerCode.slice(-4):""}
+function maskedBuyerCode(){return state.buyerCode?"QUEST-••••-••••-"+state.buyerCode.slice(-4):""}
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fill(q){return q.replace(/\{s\}/g,state.sender||"your hero").replace(/\{r\}/g,state.receiver||"you").replace(/\{o\}/g,state.occasion.replace(/[^A-Za-z' ]/g,"").trim()||"day")}
@@ -584,18 +588,18 @@ function renderGate(){document.body.classList.remove("flipMode","flipStudio","lo
  sceneSync();setScene(0,true);moveHero(10);heartsUI(state.heartCount);
  say("One code, one quest! 🔐");
  $("groundHint").textContent="🔐 Enter your one-time buyer code to open the creator";
- $("panel").innerHTML='<div class="kicker">KNIGHT RPG CREATOR · V5 🌙</div>'+
+ $("panel").innerHTML='<div class="kicker">QUEST FOR YOUR HEART ⚔️❤️</div>'+
   '<div class="center"><h2>🔐 One-time buyer code</h2>'+
   "<p>Enter the code from your purchase to open the creator.<br><b>One code = one finished game.</b> When you tap <b>Save &amp; Finalize</b>, your code burns 🔥 and the creator locks — a new game needs a new code.</p>"+
   '<label for="buyerCode" style="text-align:left">🎟️ Your one-time code</label>'+
-  '<input class="codeInput" id="buyerCode" type="text" placeholder="KNIGHT-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">'+
+  '<input class="codeInput" id="buyerCode" type="text" placeholder="QUEST-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24">'+
   '<p class="err" id="err" role="status"></p>'+
   '<div class="nav"><button class="btn primary" id="unlockCreatorBtn">🔓 Unlock the creator — 1 game</button></div>'+
   "<p>No code yet? Check your Gumroad receipt / the message from the seller 💌<br>Already finished your game? That code is burned — you need a new code for a new game.</p>"+
   '<div class="sellerRow"><button class="btn sellerLink" id="sellerLink">Seller? Generate buyer codes 🔐</button></div></div>';
  function tryCode(){var raw=normalizeBuyerCode($("buyerCode").value);
   if(!raw){$("err").textContent="Paste your one-time code first 🎟️";$("buyerCode").focus();return}
-  if(!validBuyerCode(raw)){$("err").textContent="That code doesn't look right 🥺 Copy it exactly from your receipt — KNIGHT-XXXX-XXXX-XXXX";
+  if(!validBuyerCode(raw)){$("err").textContent="That code doesn't look right 🥺 Copy it exactly from your receipt — QUEST-XXXX-XXXX-XXXX";
    $("buyerCode").focus();return}
   if(burnedCodes[pwHash(raw)]){$("err").textContent="🔥 This code was already used for a finished game — it's burned. A new game needs a new code.";
    $("buyerCode").value="";$("buyerCode").focus();return}
@@ -611,7 +615,7 @@ function renderSeller(){document.body.classList.remove("flipMode","flipStudio","
  sceneSync();setScene(0,true);moveHero(10);
  say("Seller panel 🔐");
  $("groundHint").textContent="🔐 Seller only — mint one code per buyer, never reuse";
- var h='<div class="kicker">KNIGHT RPG CREATOR · SELLER 🔐</div>';
+ var h='<div class="kicker">QUEST FOR YOUR HEART · SELLER 🔐</div>';
  if(!sellerAuthed){
   h+="<h2>Seller PIN 🔐</h2><p>Only the seller can mint buyer codes. Enter your seller PIN.</p>"+
   '<label for="sellerPin">Seller PIN</label><input class="passInput" id="sellerPin" type="password" placeholder="Seller PIN" autocomplete="off" style="max-width:none;width:100%">'+
@@ -659,14 +663,14 @@ function render(){if(sellerMode){renderSeller();return}
  document.body.classList.remove("flipMode");
  /* the flip-book step is a fresh full screen of its own — no game scene */
  document.body.classList.toggle("flipStudio",state.step===8);
- sceneSync();var h='<div class="kicker">KNIGHT RPG CREATOR · V5 🌙</div>'+
+ sceneSync();var h='<div class="kicker">QUEST FOR YOUR HEART ⚔️❤️</div>'+
  '<div class="stepRow"><span>Step '+state.step+" of 10</span><span>"+STEPNAMES[state.step-1]+'</span></div>'+
  '<div class="progress"><i style="width:'+(state.step/10*100)+'%"></i></div>'+
  (state.sellerPreview?'<div class="codeBadge">👀 Seller preview — no buyer code burned</div>'
   :state.buyerCode?'<div class="codeBadge">🎟️ Code '+maskedBuyerCode()+' active · 1 game left · burns at Save &amp; Finalize 🔥</div>':"");
- if(state.step===1){h+="<h2>Who is this quest for? ⚔️</h2><p>You are the hero who sends the gift. They are the one you rescue. Simple — no prompts, no code.</p>"+
-  '<label>His name (the hero who sends it)</label><input type="text" id="sender" maxlength="24" placeholder="His" value="'+esc(state.sender)+'">'+
-  '<label>Hers name (the one he rescues)</label><input type="text" id="receiver" maxlength="24" placeholder="Hers" value="'+esc(state.receiver)+'">'}
+ if(state.step===1){h+="<h2>Who is this quest for? ⚔️</h2><p>You are the hero who sends the gift. They are the one you rescue. Simple — no prompts, no code. Leo &amp; Mia are just examples — replace them with your real names.</p>"+
+  '<label>Your name (the hero who sends it)</label><input type="text" id="sender" maxlength="24" placeholder="e.g. Leo" value="'+esc(state.sender)+'">'+
+  '<label>Their name (the one you rescue)</label><input type="text" id="receiver" maxlength="24" placeholder="e.g. Mia" value="'+esc(state.receiver)+'">'}
  else if(state.step===2){h+="<h2>Choose your hero ⚔️</h2><p>Pick male or female — every class has both sprites (female wizard, no beard ✨). Then tap a class and watch the sprite switch into its attack pose ⚔️</p>"+
   '<div class="grid g2">'+[["male","♂ Male hero"],["female","♀ Female hero"]].map(function(g){
    return '<button class="choice'+(state.gender===g[0]?" sel":"")+'" data-gender="'+g[0]+'"><span class="emo">'+g[1].split(" ")[0]+"</span>"+g[1].slice(2)+"<small>"+(g[0]==="male"?"Knight · Mage · Archer · Bard":"Knight · Wizard · Archer · Bard")+"</small></button>"}).join("")+"</div>"+
@@ -748,10 +752,12 @@ function collect(){if(state.step===1){state.sender=$("sender").value.trim();stat
 function bind(){
  document.querySelectorAll("[data-gender]").forEach(function(b){b.onclick=function(){
   state.gender=b.dataset.gender;
-  /* untouched His/Hers defaults follow the hero's gender */
-  if((state.sender==="His"&&state.receiver==="Hers")||(state.sender==="Hers"&&state.receiver==="His")){
-   state.sender=state.gender==="female"?"Hers":"His";
-   state.receiver=state.gender==="female"?"His":"Hers";
+  /* untouched Leo/Mia example names follow the hero's gender:
+     female hero Mia rescues Prince Leo, male hero Leo rescues
+     Princess Mia — real names, so every sentence stays grammatical */
+  if((state.sender==="Leo"&&state.receiver==="Mia")||(state.sender==="Mia"&&state.receiver==="Leo")){
+   state.sender=state.gender==="female"?"Mia":"Leo";
+   state.receiver=state.gender==="female"?"Leo":"Mia";
    state.npc=state.gender==="female"?"Prince":"Princess";
    if(state.questions.length)genQuestions()}
   render();burst(heroX+4,["✨",state.gender==="female"?"♀":"♂"]);
@@ -828,7 +834,7 @@ function finalize(){document.body.classList.remove("flipStudio","flipMode");docu
  $("groundHint").textContent="🛡️ Guarded stance · ⚔️ YES = sprite switches to attack pose · win to move forward";
  say("Kwee-koo! "+state.sender+" is coming! 🌙");
  $("panel").innerHTML=(receiverMode?"":readyCardHTML())+
-  '<div class="center">'+(receiverMode?"":'<div class="kicker">👀 PREVIEW — THIS IS WHAT '+esc(state.receiver.toUpperCase())+' SEES'+(state.password?" (AFTER ENTERING YOUR PASSWORD 🔐)":"")+"</div>")+
+  '<div class="center">'+(receiverMode?'<div class="kicker">QUEST FOR YOUR HEART ⚔️❤️</div>':'<div class="kicker">👀 PREVIEW — THIS IS WHAT '+esc(state.receiver.toUpperCase())+' SEES'+(state.password?" (AFTER ENTERING YOUR PASSWORD 🔐)":"")+"</div>")+
   "<h1>A Quest For "+esc(state.receiver)+" 👑</h1>"+
   "<p>"+esc(state.sender)+" the "+state.cls+" crosses the market, the jungle, the throne room and the castle to rescue "+state.npc+" "+esc(state.receiver)+".<br>"+
   state.count+" turn-based battles · YES attacks, win to move forward · NO loses a pixel heart "+heartHTML()+
@@ -1188,7 +1194,7 @@ function copyGameLink(){currentGameLink().then(function(url){
  copyText(url,"🔗 Link copied! Paste it in your chat with "+state.receiver+
   (state.password?" — then send the password “"+state.password+"” in the next message 🔐":""))}).catch(function(){})}
 function shareGameLink(){currentGameLink().then(function(url){
- if(navigator.share){navigator.share({title:"A Quest For "+state.receiver,text:shareText(),url:url})
+ if(navigator.share){navigator.share({title:"Quest For Your Heart ⚔️❤️ — A Quest For "+state.receiver,text:shareText(),url:url})
    .then(function(){dlStatus("📤 Link sent! "+(state.password?"Now send the password “"+state.password+"” separately 🔐":""))})
    .catch(function(e){if(e&&e.name!=="AbortError")copyGameLink()})}
  else copyGameLink()}).catch(function(){})}
@@ -1199,8 +1205,20 @@ function decodeGamePayload(kind,payload){var bytes=b64urlDecode(payload);
  return Promise.resolve(done(bytes))}
 function applyReceiverConfig(cfg){
  if(!cfg||!Array.isArray(cfg.questions)||!cfg.questions.length)throw new Error("bad link");
- state.sender=String(cfg.sender||"His").slice(0,24);
- state.receiver=String(cfg.receiver||"Hers").slice(0,24);
+ state.sender=String(cfg.sender||"Leo").slice(0,24);
+ state.receiver=String(cfg.receiver||"Mia").slice(0,24);
+ /* old links made with the His/Hers pronoun defaults: swap in the
+    Leo/Mia example names so sentences read correctly ("Leo rescued
+    Mia!", not "His rescued Hers!") — including the questions, which
+    were baked into the link with the pronouns already filled in */
+ var legacyNames={"His":"Leo","He":"Leo","Him":"Leo","Hers":"Mia","She":"Mia","Her":"Mia"};
+ if(legacyNames[state.sender]&&legacyNames[state.receiver]&&legacyNames[state.sender]!==legacyNames[state.receiver]){
+  var fixLegacy=function(t){return String(t)
+   .replace(/\bHis's\b/g,"Leo's").replace(/\bHers's\b/g,"Mia's")
+   .replace(/\b(?:His|He|Him)\b/g,"Leo").replace(/\b(?:Hers|She|Her)\b/g,"Mia")};
+  state.sender=legacyNames[state.sender];
+  state.receiver=legacyNames[state.receiver];
+  if(Array.isArray(cfg.questions))cfg.questions=cfg.questions.map(fixLegacy)}
  state.gender=cfg.gender==="female"?"female":"male";
  state.cls=CLASSES[cfg.cls]?cfg.cls:"Knight";
  state.npc=cfg.npc==="Prince"?"Prince":"Princess";
@@ -1223,7 +1241,7 @@ function applyReceiverConfig(cfg){
    style:["bottom","top","card","none"].indexOf(p&&p.style)>=0?p.style:"bottom"}});
  state.password="";state.passHint=String(cfg.hint||"").slice(0,80);
  state.step=10;state.flipSel="cover";
- document.title="A Quest For "+state.receiver;
+ document.title="Quest For Your Heart ⚔️❤️ — A Quest For "+state.receiver;
  return String(cfg.pw||"")}
 function receiverGate(expectedHash){
  document.body.classList.add("locked");state.locked=true;
@@ -1231,7 +1249,7 @@ function receiverGate(expectedHash){
  sceneSync();setScene(0,true);moveHero(10);heartsUI(state.heartCount);
  say("A secret quest… 🔐");
  $("groundHint").textContent="🔐 Enter the password to open your quest";
- $("panel").innerHTML='<div class="center"><div class="kicker">🔗 A SECRET QUEST LINK</div>'+
+ $("panel").innerHTML='<div class="center"><div class="kicker">QUEST FOR YOUR HEART ⚔️❤️</div>'+
   "<h1>🔐 A Quest For "+esc(state.receiver)+"</h1>"+
   "<p>"+esc(state.sender)+" locked this quest with a password. Enter it to open your game 💗</p>"+
   (state.passHint?"<p>💡 Hint: "+esc(state.passHint)+"</p>":"")+
@@ -1258,7 +1276,7 @@ function boot(){var m=location.hash.match(/#g=([12])\.([A-Za-z0-9_-]+)/);
 function imgData(url){return fetch(url).then(function(r){return r.blob()}).then(function(b){
    return new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.readAsDataURL(b)})})
    .catch(function(){return url})}
-function gameFileName(){return "a-quest-for-"+(state.receiver||"you").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html"}
+function gameFileName(){return "quest-for-your-heart-"+(state.receiver||"you").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html"}
 var cachedGame=null,cachedGamePromise=null;
 function readyCardHTML(){
  var warn="";
@@ -1307,11 +1325,11 @@ function buildGameFile(){var urls=SCENES.map(function(sc){return sc.img})
   var blob=new Blob([standalone(cfg)],{type:"text/html"});
   var file=null;try{file=new File([blob],gameFileName(),{type:"text/html"})}catch(e){}
   return{blob:blob,file:file,url:URL.createObjectURL(blob),name:gameFileName()}})}
-function shareText(){return "I made a little quest game for you, "+state.receiver+" 👑 Tap the link"+
+function shareText(){return "I made you a Quest For Your Heart game ⚔️❤️, "+state.receiver+" 👑 Tap the link"+
  (state.password?", enter the password I'll send next 🔐,":"")+" press play on the song, then start 💗"}
 function shareGame(){prepareGameFile().then(function(g){
   if(g.file&&navigator.canShare&&navigator.canShare({files:[g.file]})){
-   navigator.share({files:[g.file],title:"A Quest For "+state.receiver,text:shareText()})
+   navigator.share({files:[g.file],title:"Quest For Your Heart ⚔️❤️ — A Quest For "+state.receiver,text:shareText()})
     .then(function(){dlStatus("📤 Sent! "+(state.password?"Now send the password “"+state.password+"” in a separate message 🔐":""))})
     .catch(function(e){if(e&&e.name!=="AbortError")downloadGame()});
   }else downloadGame()}).catch(function(){})}
@@ -1343,11 +1361,11 @@ function standalone(cfg){
  'function monAtk(on){var s=C.scenes[cur];$("monWrap").style.setProperty("--atk",s.monsterAtkScale||1);$("monWrap").classList.toggle("attacking",on);$("mon").src=on?s.monsterAtk:s.monster}',
  'function reset(){heroAtk(false);monAtk(false);["heroWrap","monWrap","npcWrap"].forEach(function(id){$(id).classList.remove("faint","hugging","shoot","walk","lunge","flash","kneel","joy")});$("hero").src=C.hero;$("heroWrap").classList.toggle("flip",!!C.heroFlip);$("monWrap").style.opacity=1;$("monPlate").style.opacity=1;$("heroPlate").style.opacity=1;$("npcWrap").style.opacity=1;$("npcWrap").style.left="82%"}',
  'function cover(){scene(0);heartsUI();reset();moveHero(10);$("npc").src=C.npcImg;$("heroName").textContent=C.sender+" · "+C.cls;',
- ' if(C.password&&!unlocked){say("A secret quest… 🔐");$("panel").innerHTML="<h1>🔐 A Quest For "+esc(C.receiver)+"</h1><p>"+esc(C.sender)+" locked this quest with a password. Enter it to open your game 💗</p>"+(C.passHint?"<p>💡 Hint: "+esc(C.passHint)+"</p>":"")+"<input id=pass type=password placeholder=\"Password\" autocomplete=off style=\"width:100%;max-width:360px;padding:14px;border-radius:12px;border:2px solid #1d4a54;background:#06222b;color:#f6e7cd;font-weight:800;font-size:17px;text-align:center\"><p id=passErr style=\"color:#ffb3b5;min-height:22px\"></p><button class=btn id=unlock>🔓 Unlock the quest</button>";',
+ ' if(C.password&&!unlocked){say("A secret quest… 🔐");$("panel").innerHTML="<div style=\"color:#f2b263;font-weight:900;letter-spacing:1px\">QUEST FOR YOUR HEART ⚔️❤️</div><h1>🔐 A Quest For "+esc(C.receiver)+"</h1><p>"+esc(C.sender)+" locked this quest with a password. Enter it to open your game 💗</p>"+(C.passHint?"<p>💡 Hint: "+esc(C.passHint)+"</p>":"")+"<input id=pass type=password placeholder=\"Password\" autocomplete=off style=\"width:100%;max-width:360px;padding:14px;border-radius:12px;border:2px solid #1d4a54;background:#06222b;color:#f6e7cd;font-weight:800;font-size:17px;text-align:center\"><p id=passErr style=\"color:#ffb3b5;min-height:22px\"></p><button class=btn id=unlock>🔓 Unlock the quest</button>";',
  '  var tryUnlock=function(){if($("pass").value.trim()===C.password){unlocked=true;cover()}else{$("passErr").textContent="Hmm, that is not it 🥺 Try again — check the hint / message from "+C.sender;$("pass").value="";$("pass").focus()}};',
  '  $("unlock").onclick=tryUnlock;$("pass").onkeydown=function(e){if(e.key==="Enter")tryUnlock()};return}',
  '$("heroWrap").classList.toggle("flip",!!C.heroFlip);$("hero").src=C.hero;$("npc").src=C.npcImg;$("heroName").textContent=C.sender+" · "+C.cls;hp("heroHp",100);hp("monHp",100);$("heroWrap").classList.add("guarded");$("monWrap").classList.add("guarded");say("Kwee-koo! "+C.sender+" is coming! 🌙");',
- ' $("panel").innerHTML="<h1>A Quest For "+esc(C.receiver)+" 👑</h1><p>"+esc(C.sender)+" the "+C.cls+" crosses the market, jungle, throne room and castle to rescue "+C.npc+" "+esc(C.receiver)+".<br>"+C.questions.length+" turn-based battles · YES attacks, win to move forward · NO loses a pixel heart "+(C.heartSvg||"❤️")+"</p>"+(C.music?"<p>🎵 Press ▶ play on the song above first — then start when you are ready 💗</p>":"")+"<button class=btn id=start>▶ Start the quest</button>";showMusic();',
+ ' $("panel").innerHTML="<div style=\"color:#f2b263;font-weight:900;letter-spacing:1px\">QUEST FOR YOUR HEART ⚔️❤️</div><h1>A Quest For "+esc(C.receiver)+" 👑</h1><p>"+esc(C.sender)+" the "+C.cls+" crosses the market, jungle, throne room and castle to rescue "+C.npc+" "+esc(C.receiver)+".<br>"+C.questions.length+" turn-based battles · YES attacks, win to move forward · NO loses a pixel heart "+(C.heartSvg||"❤️")+"</p>"+(C.music?"<p>🎵 Press ▶ play on the song above first — then start when you are ready 💗</p>":"")+"<button class=btn id=start>▶ Start the quest</button>";showMusic();',
  ' $("start").onclick=function(){$("musicBar").classList.add("compact");i=0;hearts=C.heartCount||5;showQ()}}',
  'function showQ(){if(i>=C.questions.length)return ending();document.body.classList.remove("flipMode");scene(i);heartsUI();no=0;busy=false;reset();hp("monHp",100);hp("heroHp",hearts/(C.heartCount||5)*100);',
  ' $("heroWrap").classList.add("guarded");$("monWrap").classList.add("guarded");',
@@ -1398,7 +1416,7 @@ function standalone(cfg){
  'cover();'
  ].join("\n");
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
- +"<title>A Quest For "+esc(cfg.receiver)+"</title><style>"
+ +"<title>Quest For Your Heart ⚔️❤️ — A Quest For "+esc(cfg.receiver)+"</title><style>"
  +"body{margin:0;background:#04161d;color:#f6e7cd;font-family:system-ui,sans-serif}.wrap{max-width:1020px;margin:auto;padding:14px}"
  +".scene{position:relative;border:3px solid #123f49;border-radius:18px;overflow:hidden;aspect-ratio:16/8.2;background:#06222b}"
  +".scene img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
